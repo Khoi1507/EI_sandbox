@@ -1,0 +1,154 @@
+/* Connections Page Styles */
+
+.connections-grid {
+    display: grid;
+    gap: 2rem;
+    margin-top: 2rem;
+}
+
+.connection-category {
+    background: var(--lighter-gray);
+    border-radius: var(--radius-lg);
+    padding: 1.5rem;
+}
+
+.connection-category h4 {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    color: var(--dark);
+    font-size: 1.1rem;
+    margin-bottom: 1rem;
+    padding-bottom: 0.75rem;
+    border-bottom: 2px solid var(--light-gray);
+}
+
+.connection-card {
+    background: var(--white);
+    border-radius: var(--radius-md);
+    padding: 1.25rem;
+    margin-bottom: 1rem;
+    border: 1px solid #e2e8f0;
+    transition: all 0.2s ease;
+}
+
+.connection-card:hover {
+    box-shadow: var(--shadow-md);
+    border-color: var(--primary-light);
+}
+
+.connection-card:last-child {
+    margin-bottom: 0;
+}
+
+.connection-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 1rem;
+}
+
+.connection-info {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+}
+
+.connection-name {
+    font-weight: 600;
+    font-size: 1rem;
+    color: var(--dark);
+}
+
+.connection-status {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.375rem 0.75rem;
+    border-radius: 20px;
+    font-size: 0.875rem;
+    font-weight: 500;
+}
+
+.connection-status.connected {
+    background: #d1fae5;
+    color: #059669;
+}
+
+.connection-status.disconnected {
+    background: #f1f5f9;
+    color: #64748b;
+}
+
+.connection-details {
+    display: flex;
+    gap: 0.75rem;
+    align-items: center;
+}
+
+.connection-details input.form-control {
+    flex: 1;
+    padding: 0.625rem 1rem;
+    border: 1px solid #e2e8f0;
+    border-radius: var(--radius-sm);
+    font-size: 0.875rem;
+    transition: all 0.2s ease;
+}
+
+.connection-details input.form-control:focus {
+    outline: none;
+    border-color: var(--primary);
+    box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+}
+
+.connection-details input.form-control:disabled {
+    background: var(--light-gray);
+    color: var(--gray);
+}
+
+.connection-help {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    margin-top: 0.75rem;
+    font-size: 0.8rem;
+    color: var(--gray);
+    font-style: italic;
+}
+
+.connection-summary {
+    margin-top: 3rem;
+    background: var(--lighter-gray);
+    border-radius: var(--radius-lg);
+    padding: 2rem;
+}
+
+.connection-summary h4 {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    color: var(--dark);
+    font-size: 1.2rem;
+    margin-bottom: 1.5rem;
+}
+
+/* Button Styles */
+.btn-sm {
+    padding: 0.5rem 1rem;
+    font-size: 0.875rem;
+    white-space: nowrap;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .connection-details {
+        flex-direction: column;
+        align-items: stretch;
+    }
+    
+    .connection-header {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 0.5rem;
+    }
+}

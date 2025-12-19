@@ -1,0 +1,17 @@
+# Production Inference Engine Dependencies
+
+# Core ML/AI
+sentence-transformers>=2.2.0  # Embeddings (384MB model)
+faiss-cpu>=1.7.4              # Fast vector search
+scikit-learn>=1.3.0           # ML classifiers
+xgboost>=2.0.0                # Gradient boosting
+numpy>=1.24.0                 # Numerical computing
+
+# Optional: LLM support
+openai>=1.0.0                 # OpenAI API (optional)
+
+# Existing dependencies
+flask>=3.0.0
+tensorflow>=2.15.0
+protobuf<6.0
+packaging<25

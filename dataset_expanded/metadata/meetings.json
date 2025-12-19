@@ -1,0 +1,94 @@
+[
+  {
+    "name": "Client A Standup",
+    "participants": [
+      "marcus_dev_001",
+      "alex_dev_002",
+      "emma_ux_005",
+      "tom_dev_007"
+    ],
+    "frequency": "daily",
+    "duration": 15,
+    "time": "09:00"
+  },
+  {
+    "name": "Client B Weekly",
+    "participants": [
+      "sarah_dev_003",
+      "marcus_dev_001",
+      "lisa_designer_006",
+      "jennifer_consultant_008"
+    ],
+    "frequency": "weekly",
+    "day": 2,
+    "duration": 60,
+    "time": "14:00"
+  },
+  {
+    "name": "Dev Team Sync",
+    "participants": [
+      "marcus_dev_001",
+      "alex_dev_002",
+      "sarah_dev_003",
+      "david_dev_004",
+      "tom_dev_007",
+      "rachel_dev_010"
+    ],
+    "frequency": "twice_weekly",
+    "days": [
+      1,
+      3
+    ],
+    "duration": 30,
+    "time": "10:00"
+  },
+  {
+    "name": "Design Review",
+    "participants": [
+      "emma_ux_005",
+      "lisa_designer_006",
+      "james_pm_014"
+    ],
+    "frequency": "weekly",
+    "day": 3,
+    "duration": 45,
+    "time": "15:00"
+  },
+  {
+    "name": "All Hands",
+    "participants": [
+      "marcus_dev_001",
+      "alex_dev_002",
+      "sarah_dev_003",
+      "david_dev_004",
+      "emma_ux_005",
+      "lisa_designer_006",
+      "tom_dev_007",
+      "jennifer_consultant_008",
+      "michael_consultant_009",
+      "rachel_dev_010",
+      "chris_dev_011",
+      "michelle_qa_012",
+      "kevin_consultant_013",
+      "james_pm_014",
+      "amy_ops_015"
+    ],
+    "frequency": "weekly",
+    "day": 4,
+    "duration": 60,
+    "time": "16:00"
+  },
+  {
+    "name": "Project Planning",
+    "participants": [
+      "james_pm_014",
+      "marcus_dev_001",
+      "sarah_dev_003",
+      "emma_ux_005"
+    ],
+    "frequency": "weekly",
+    "day": 0,
+    "duration": 60,
+    "time": "11:00"
+  }
+]

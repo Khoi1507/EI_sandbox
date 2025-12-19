@@ -1,0 +1,212 @@
+# Project Repository Configuration
+# Central configuration for project-to-repo mapping
+# Last updated: 2025-01-15
+
+projects:
+  client_a_ecommerce:
+    name: "E-commerce Platform"
+    client_id: "client_a"
+    status: "active"
+    budget_hours: 600
+    primary_repo: "client-a-ecommerce"
+    aliases:
+      - "retailco-shop-v2"
+      - "ecom-platform"
+      - "legacy-shop-system"
+      - "shop-frontend"
+      - "shop-backend-api"
+      - "ecommerce-monorepo"
+    auto_discovered: []
+    last_updated: "2025-01-15"
+
+  client_b_crm:
+    name: "CRM System"
+    client_id: "client_b"
+    status: "active"
+    budget_hours: 500
+    primary_repo: "client-b-crm"
+    aliases:
+      - "salespro-crm-v3"
+      - "crm-backend"
+      - "customer-mgmt-system"
+      - "crm-frontend-app"
+      - "crm-api-gateway"
+      - "salespro-platform"
+    auto_discovered: []
+    last_updated: "2025-01-15"
+
+  client_c_mobile:
+    name: "Patient Mobile App"
+    client_id: "client_c"
+    status: "active"
+    budget_hours: 450
+    primary_repo: "client-c-mobile"
+    aliases:
+      - "healthtech-app"
+      - "patient-portal-mobile"
+      - "health-app-v2"
+      - "patient-app-ios"
+      - "patient-app-android"
+      - "healthtech-mobile-mono"
+    auto_discovered: []
+    last_updated: "2025-01-15"
+
+  client_d_analytics:
+    name: "Analytics Dashboard"
+    client_id: "client_d"
+    status: "active"
+    budget_hours: 400
+    primary_repo: "client-d-analytics"
+    aliases:
+      - "dataviz-dashboard"
+      - "analytics-platform"
+      - "bi-dashboard"
+      - "analytics-frontend"
+      - "analytics-etl-pipeline"
+      - "dataviz-v3"
+    auto_discovered: []
+    last_updated: "2025-01-15"
+
+  client_e_portal:
+    name: "Customer Portal"
+    client_id: "client_e"
+    status: "active"
+    budget_hours: 550
+    primary_repo: "client-e-portal"
+    aliases:
+      - "finserve-portal-v2"
+      - "customer-portal"
+      - "banking-portal"
+      - "finserve-web-app"
+      - "portal-backend-api"
+      - "fintech-platform"
+    auto_discovered: []
+    last_updated: "2025-01-15"
+
+  client_f_api:
+    name: "Logistics API"
+    client_id: "client_f"
+    status: "active"
+    budget_hours: 350
+    primary_repo: "client-f-api"
+    aliases:
+      - "logitech-api-v1"
+      - "logistics-backend"
+      - "shipping-api"
+      - "logistics-gateway"
+      - "tracking-service"
+      - "logitech-platform"
+    auto_discovered: []
+    last_updated: "2025-01-15"
+
+  client_g_dashboard:
+    name: "Content Dashboard"
+    client_id: "client_g"
+    status: "active"
+    budget_hours: 300
+    primary_repo: "client-g-dashboard"
+    aliases:
+      - "mediastream-cms"
+      - "content-dashboard"
+      - "media-admin"
+      - "cms-frontend"
+      - "content-api"
+      - "mediastream-v2"
+    auto_discovered: []
+    last_updated: "2025-01-15"
+
+  internal_ops:
+    name: "Internal Operations"
+    client_id: "internal"
+    status: "ongoing"
+    budget_hours: null
+    primary_repo: "internal-ops"
+    aliases:
+      - "ops-tools"
+      - "admin-system"
+      - "operations-platform"
+      - "internal-admin"
+      - "ops-dashboard"
+      - "company-ops"
+    auto_discovered: []
+    last_updated: "2025-01-15"
+
+  internal_tools:
+    name: "Internal Tools"
+    client_id: "internal"
+    status: "ongoing"
+    budget_hours: null
+    primary_repo: "internal-tools"
+    aliases:
+      - "dev-tools"
+      - "tooling"
+      - "developer-platform"
+      - "internal-utils"
+      - "team-tools"
+      - "productivity-tools"
+    auto_discovered: []
+    last_updated: "2025-01-15"
+
+  infrastructure:
+    name: "DevOps/Infrastructure"
+    client_id: "internal"
+    status: "ongoing"
+    budget_hours: null
+    primary_repo: "infrastructure"
+    aliases:
+      - "devops"
+      - "k8s-configs"
+      - "terraform"
+      - "infra-as-code"
+      - "cloud-infrastructure"
+      - "platform-ops"
+    auto_discovered: []
+    last_updated: "2025-01-15"
+
+  consulting:
+    name: "Consulting Services"
+    client_id: "internal"
+    status: "ongoing"
+    budget_hours: null
+    primary_repo: "consulting"
+    aliases:
+      - "advisory"
+      - "consulting-projects"
+      - "client-advisory"
+      - "professional-services"
+      - "consulting-docs"
+      - "advisory-services"
+    auto_discovered: []
+    last_updated: "2025-01-15"
+
+  all_clients_billing:
+    name: "Client Billing"
+    client_id: "internal"
+    status: "ongoing"
+    budget_hours: null
+    primary_repo: "billing"
+    aliases:
+      - "invoicing"
+      - "billing-system"
+      - "finance-billing"
+      - "invoice-generator"
+      - "billing-automation"
+      - "payment-processing"
+    auto_discovered: []
+    last_updated: "2025-01-15"
+
+  learning:
+    name: "Training/Learning"
+    client_id: "internal"
+    status: "ongoing"
+    budget_hours: null
+    primary_repo: "learning"
+    aliases:
+      - "training"
+      - "education"
+      - "learning-platform"
+      - "training-materials"
+      - "professional-development"
+      - "team-learning"
+    auto_discovered: []
+    last_updated: "2025-01-15"

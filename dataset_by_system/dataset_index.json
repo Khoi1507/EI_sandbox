@@ -1,0 +1,207 @@
+{
+  "dataset_info": {
+    "total_events": 19299,
+    "date_range": "2025-01-06 to 2025-01-31",
+    "timeframe": "4 weeks (20 working days)",
+    "personas": 15,
+    "systems": 11,
+    "api_compliance_date": "2025-12-13",
+    "generator_version": "2025.4-sequential-timestamps",
+    "api_schemas_updated": {
+      "slack": "Events API Dec 2025 (token, team_id, api_app_id, event, event_id, event_time, authed_users)",
+      "github": "Webhooks push event Dec 2025 (ref, before, after, commits, pusher, sender, forced, compare)",
+      "clickup": "Webhook task payloads Dec 2025 (event, task_id, webhook_id, history_items with user/before/after)",
+      "figma": "Webhooks V2 Dec 2025 (event_type, webhook_id, passcode, triggered_by, context, payload)",
+      "notion": "API version 2025-09-03 (data_source_id for multi-source databases)",
+      "gitlab": "Push Hook Dec 2025 (object_kind, event_name, before, after, user_*, project, commits)",
+      "google_calendar": "v3 (unchanged)",
+      "google_docs": "v1 (unchanged - no webhook API)",
+      "hubspot": "v3 engagements (unchanged)",
+      "xero": "2.0 (unchanged)",
+      "excel": "Microsoft Graph v1.0 (no event API - synthetic)"
+    }
+  },
+  "week_themes": {
+    "week_1": "normal (baseline)",
+    "week_2": "sprint (deadline pressure)",
+    "week_3": "crisis (rework, after-hours)",
+    "week_4": "month_end (finance heavy)"
+  },
+  "personas": [
+    {
+      "id": "marcus_dev_002",
+      "name": "Marcus Rodriguez",
+      "role": "Senior Full-Stack Developer",
+      "email": "marcus@alethi.io",
+      "event_count": 2312,
+      "tier": 1
+    },
+    {
+      "id": "sarah_chen_001",
+      "name": "Sarah Chen",
+      "role": "Senior Project Manager",
+      "email": "sarah@alethi.io",
+      "event_count": 2735,
+      "tier": 1
+    },
+    {
+      "id": "emma_ux_003",
+      "name": "Emma Thompson",
+      "role": "Lead UX/UI Designer",
+      "email": "emma@alethi.io",
+      "event_count": 1786,
+      "tier": 1
+    },
+    {
+      "id": "james_strat_004",
+      "name": "James Wilson",
+      "role": "Strategy Director",
+      "email": "james@alethi.io",
+      "event_count": 2040,
+      "tier": 1
+    },
+    {
+      "id": "lisa_fin_005",
+      "name": "Lisa Park",
+      "role": "Finance Manager",
+      "email": "lisa@alethi.io",
+      "event_count": 1156,
+      "tier": 1
+    },
+    {
+      "id": "alex_dev_006",
+      "name": "Alex Kim",
+      "role": "Junior Developer",
+      "email": "alex@alethi.io",
+      "event_count": 1578,
+      "tier": 2
+    },
+    {
+      "id": "rachel_am_007",
+      "name": "Rachel Green",
+      "role": "Account Manager",
+      "email": "rachel@alethi.io",
+      "event_count": 1356,
+      "tier": 2
+    },
+    {
+      "id": "david_devops_008",
+      "name": "David Chen",
+      "role": "DevOps Engineer",
+      "email": "david@alethi.io",
+      "event_count": 1412,
+      "tier": 2
+    },
+    {
+      "id": "michelle_content_009",
+      "name": "Michelle Lee",
+      "role": "Content Strategist",
+      "email": "michelle@alethi.io",
+      "event_count": 1134,
+      "tier": 2
+    },
+    {
+      "id": "tom_qa_010",
+      "name": "Tom Baker",
+      "role": "QA Engineer",
+      "email": "tom@alethi.io",
+      "event_count": 1378,
+      "tier": 2
+    },
+    {
+      "id": "jennifer_consultant_011",
+      "name": "Jennifer Wu",
+      "role": "External Consultant",
+      "email": "jennifer@external.com",
+      "event_count": 312,
+      "tier": 3
+    },
+    {
+      "id": "chris_intern_012",
+      "name": "Chris Martinez",
+      "role": "Intern",
+      "email": "chris@alethi.io",
+      "event_count": 892,
+      "tier": 3
+    },
+    {
+      "id": "amy_hr_013",
+      "name": "Amy Johnson",
+      "role": "HR Manager",
+      "email": "amy@alethi.io",
+      "event_count": 734,
+      "tier": 3
+    },
+    {
+      "id": "robert_ceo_014",
+      "name": "Robert Taylor",
+      "role": "CEO",
+      "email": "robert@alethi.io",
+      "event_count": 912,
+      "tier": 3
+    },
+    {
+      "id": "karen_ops_015",
+      "name": "Karen White",
+      "role": "Operations Coordinator",
+      "email": "karen@alethi.io",
+      "event_count": 1101,
+      "tier": 3
+    }
+  ],
+  "systems": {
+    "slack": {
+      "event_count": 6018,
+      "file": "slack_events.json"
+    },
+    "github": {
+      "event_count": 2586,
+      "file": "github_events.json"
+    },
+    "clickup": {
+      "event_count": 2809,
+      "file": "clickup_events.json"
+    },
+    "figma": {
+      "event_count": 869,
+      "file": "figma_events.json"
+    },
+    "google_calendar": {
+      "event_count": 2326,
+      "file": "google_calendar_events.json"
+    },
+    "google_docs": {
+      "event_count": 2428,
+      "file": "google_docs_events.json"
+    },
+    "notion": {
+      "event_count": 964,
+      "file": "notion_events.json"
+    },
+    "hubspot": {
+      "event_count": 1408,
+      "file": "hubspot_events.json"
+    },
+    "excel": {
+      "event_count": 521,
+      "file": "excel_events.json"
+    },
+    "xero": {
+      "event_count": 448,
+      "file": "xero_events.json"
+    },
+    "gitlab": {
+      "event_count": 461,
+      "file": "gitlab_events.json"
+    }
+  },
+  "events_by_week": {
+    "week_1": 4626,
+    "week_2": 5554,
+    "week_3": 6054,
+    "week_4": 4604
+  },
+  "api_version": "2025.2",
+  "last_updated": "2025-12-13T09:10:00",
+  "compliance_date": "2025-12-13"
+}

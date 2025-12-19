@@ -1,0 +1,150 @@
+{
+  "client-a": {
+    "members": [
+      "marcus_dev_001",
+      "alex_dev_002",
+      "emma_ux_005",
+      "michelle_qa_012",
+      "tom_dev_007"
+    ],
+    "type": "project"
+  },
+  "client-b": {
+    "members": [
+      "sarah_dev_003",
+      "marcus_dev_001",
+      "lisa_designer_006",
+      "jennifer_consultant_008",
+      "kevin_consultant_013"
+    ],
+    "type": "project"
+  },
+  "client-c": {
+    "members": [
+      "david_dev_004",
+      "chris_dev_011",
+      "emma_ux_005",
+      "michelle_qa_012"
+    ],
+    "type": "project"
+  },
+  "client-d": {
+    "members": [
+      "alex_dev_002",
+      "david_dev_004",
+      "michael_consultant_009",
+      "kevin_consultant_013",
+      "michelle_qa_012"
+    ],
+    "type": "project"
+  },
+  "client-e": {
+    "members": [
+      "alex_dev_002",
+      "tom_dev_007",
+      "emma_ux_005",
+      "michael_consultant_009"
+    ],
+    "type": "project"
+  },
+  "client-f": {
+    "members": [
+      "sarah_dev_003",
+      "jennifer_consultant_008",
+      "rachel_dev_010",
+      "kevin_consultant_013"
+    ],
+    "type": "project"
+  },
+  "client-g": {
+    "members": [
+      "david_dev_004",
+      "tom_dev_007",
+      "chris_dev_011",
+      "emma_ux_005"
+    ],
+    "type": "project"
+  },
+  "dev-team": {
+    "members": [
+      "marcus_dev_001",
+      "alex_dev_002",
+      "sarah_dev_003",
+      "david_dev_004",
+      "tom_dev_007",
+      "chris_dev_011",
+      "rachel_dev_010"
+    ],
+    "type": "team"
+  },
+  "design": {
+    "members": [
+      "emma_ux_005",
+      "lisa_designer_006"
+    ],
+    "type": "team"
+  },
+  "consulting": {
+    "members": [
+      "jennifer_consultant_008",
+      "michael_consultant_009",
+      "kevin_consultant_013"
+    ],
+    "type": "team"
+  },
+  "qa-team": {
+    "members": [
+      "michelle_qa_012",
+      "marcus_dev_001",
+      "alex_dev_002"
+    ],
+    "type": "team"
+  },
+  "general": {
+    "members": [
+      "marcus_dev_001",
+      "alex_dev_002",
+      "sarah_dev_003",
+      "david_dev_004",
+      "emma_ux_005",
+      "lisa_designer_006",
+      "tom_dev_007",
+      "jennifer_consultant_008",
+      "michael_consultant_009",
+      "rachel_dev_010",
+      "chris_dev_011",
+      "michelle_qa_012",
+      "kevin_consultant_013",
+      "james_pm_014",
+      "amy_ops_015"
+    ],
+    "type": "company"
+  },
+  "random": {
+    "members": [
+      "marcus_dev_001",
+      "alex_dev_002",
+      "sarah_dev_003",
+      "david_dev_004",
+      "emma_ux_005",
+      "lisa_designer_006",
+      "tom_dev_007",
+      "jennifer_consultant_008",
+      "michael_consultant_009",
+      "rachel_dev_010",
+      "chris_dev_011",
+      "michelle_qa_012",
+      "kevin_consultant_013",
+      "james_pm_014",
+      "amy_ops_015"
+    ],
+    "type": "social"
+  },
+  "leadership": {
+    "members": [
+      "james_pm_014",
+      "amy_ops_015"
+    ],
+    "type": "management"
+  }
+}

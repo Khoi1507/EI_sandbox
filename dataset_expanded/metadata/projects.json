@@ -1,0 +1,197 @@
+{
+  "client_a_ecommerce": {
+    "name": "E-commerce Platform",
+    "client_id": "client_a",
+    "status": "active",
+    "budget_hours": 600,
+    "repo_aliases": [
+      "client-a-ecommerce",
+      "retailco-shop-v2",
+      "ecom-platform",
+      "legacy-shop-system",
+      "shop-frontend",
+      "shop-backend-api",
+      "ecommerce-monorepo"
+    ]
+  },
+  "client_b_crm": {
+    "name": "CRM System",
+    "client_id": "client_b",
+    "status": "active",
+    "budget_hours": 500,
+    "repo_aliases": [
+      "client-b-crm",
+      "salespro-crm-v3",
+      "crm-backend",
+      "customer-mgmt-system",
+      "crm-frontend-app",
+      "crm-api-gateway",
+      "salespro-platform"
+    ]
+  },
+  "client_c_mobile": {
+    "name": "Patient Mobile App",
+    "client_id": "client_c",
+    "status": "active",
+    "budget_hours": 450,
+    "repo_aliases": [
+      "client-c-mobile",
+      "healthtech-app",
+      "patient-portal-mobile",
+      "health-app-v2",
+      "patient-app-ios",
+      "patient-app-android",
+      "healthtech-mobile-mono"
+    ]
+  },
+  "client_d_analytics": {
+    "name": "Analytics Dashboard",
+    "client_id": "client_d",
+    "status": "active",
+    "budget_hours": 400,
+    "repo_aliases": [
+      "client-d-analytics",
+      "dataviz-dashboard",
+      "analytics-platform",
+      "bi-dashboard",
+      "analytics-frontend",
+      "analytics-etl-pipeline",
+      "dataviz-v3"
+    ]
+  },
+  "client_e_portal": {
+    "name": "Customer Portal",
+    "client_id": "client_e",
+    "status": "active",
+    "budget_hours": 550,
+    "repo_aliases": [
+      "client-e-portal",
+      "finserve-portal-v2",
+      "customer-portal",
+      "banking-portal",
+      "finserve-web-app",
+      "portal-backend-api",
+      "fintech-platform"
+    ]
+  },
+  "client_f_api": {
+    "name": "Logistics API",
+    "client_id": "client_f",
+    "status": "active",
+    "budget_hours": 350,
+    "repo_aliases": [
+      "client-f-api",
+      "logitech-api-v1",
+      "logistics-backend",
+      "shipping-api",
+      "logistics-gateway",
+      "tracking-service",
+      "logitech-platform"
+    ]
+  },
+  "client_g_dashboard": {
+    "name": "Content Dashboard",
+    "client_id": "client_g",
+    "status": "active",
+    "budget_hours": 300,
+    "repo_aliases": [
+      "client-g-dashboard",
+      "mediastream-cms",
+      "content-dashboard",
+      "media-admin",
+      "cms-frontend",
+      "content-api",
+      "mediastream-v2"
+    ]
+  },
+  "internal_ops": {
+    "name": "Internal Operations",
+    "client_id": "internal",
+    "status": "ongoing",
+    "budget_hours": null,
+    "repo_aliases": [
+      "internal-ops",
+      "ops-tools",
+      "admin-system",
+      "operations-platform",
+      "internal-admin",
+      "ops-dashboard",
+      "company-ops"
+    ]
+  },
+  "internal_tools": {
+    "name": "Internal Tools",
+    "client_id": "internal",
+    "status": "ongoing",
+    "budget_hours": null,
+    "repo_aliases": [
+      "internal-tools",
+      "dev-tools",
+      "tooling",
+      "developer-platform",
+      "internal-utils",
+      "team-tools",
+      "productivity-tools"
+    ]
+  },
+  "infrastructure": {
+    "name": "DevOps/Infrastructure",
+    "client_id": "internal",
+    "status": "ongoing",
+    "budget_hours": null,
+    "repo_aliases": [
+      "infrastructure",
+      "devops",
+      "k8s-configs",
+      "terraform",
+      "infra-as-code",
+      "cloud-infrastructure",
+      "platform-ops"
+    ]
+  },
+  "consulting": {
+    "name": "Consulting Services",
+    "client_id": "internal",
+    "status": "ongoing",
+    "budget_hours": null,
+    "repo_aliases": [
+      "consulting",
+      "advisory",
+      "consulting-projects",
+      "client-advisory",
+      "professional-services",
+      "consulting-docs",
+      "advisory-services"
+    ]
+  },
+  "all_clients_billing": {
+    "name": "Client Billing",
+    "client_id": "internal",
+    "status": "ongoing",
+    "budget_hours": null,
+    "repo_aliases": [
+      "billing",
+      "invoicing",
+      "billing-system",
+      "finance-billing",
+      "invoice-generator",
+      "billing-automation",
+      "payment-processing"
+    ]
+  },
+  "learning": {
+    "name": "Training/Learning",
+    "client_id": "internal",
+    "status": "ongoing",
+    "budget_hours": null,
+    "repo_aliases": [
+      "learning",
+      "training",
+      "education",
+      "learning-platform",
+      "training-materials",
+      "professional-development",
+      "team-learning"
+    ]
+  }
+}

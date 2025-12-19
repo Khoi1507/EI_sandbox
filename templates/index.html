@@ -1,0 +1,744 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <title>Effort Intelligence - Web Demo</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='connections.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='timeline.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='timeline-enhanced.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='billable-colors.css') }}">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body>
+    <!-- SVG Definitions for Gradients -->
+    <svg width="0" height="0" style="position: absolute;">
+        <defs>
+            <linearGradient id="logo-gradient" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" style="stop-color:#2563eb;stop-opacity:1" />
+                <stop offset="100%" style="stop-color:#7c3aed;stop-opacity:1" />
+            </linearGradient>
+        </defs>
+    </svg>
+
+    <!-- Compact Executive Header -->
+    <header class="header">
+        <div class="container">
+            <div class="header-content" style="display: flex; justify-content: space-between; align-items: center;">
+                <div style="display: flex; align-items: center; gap: 1rem;">
+                    <h1 class="logo" style="margin: 0;"><i data-lucide="zap" class="logo-icon"></i> Effort Intelligence</h1>
+                    <div style="display: flex; align-items: center; gap: 0.5rem; color: var(--text-secondary); font-size: 0.875rem;">
+                        <span>Workforce analytics (demo: simulated signals)</span>
+                        <span id="dataModeBadge" style="display:none; padding: 0.125rem 0.5rem; border-radius: 999px; font-size: 0.75rem; font-weight: 600; border: 1px solid rgba(148, 163, 184, 0.8); color: var(--text-secondary); background: rgba(250, 251, 252, 0.8);"></span>
+                        <span style="color: var(--text-tertiary);">•</span>
+                        <span id="lastUpdated" style="color: var(--text-tertiary);">Not updated</span>
+                    </div>
+                </div>
+                <div style="display: flex; gap: 0.75rem;">
+                    <button id="runPipeline" class="btn btn-primary" style="padding: 0.625rem 1.25rem;">
+                        <i data-lucide="play-circle" style="width:16px;height:16px;"></i>
+                        Run Pipeline
+                    </button>
+                    <button onclick="exportDashboard()" class="btn btn-secondary" style="padding: 0.625rem 1.25rem;">
+                        <i data-lucide="download" style="width:16px;height:16px;"></i>
+                        Export
+                    </button>
+                    <button onclick="toggleSettings()" class="btn btn-secondary" style="padding: 0.625rem 1rem;">
+                        <i data-lucide="settings" style="width:16px;height:16px;"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="main">
+        <div class="container">
+
+            <!-- Loading State -->
+            <div id="loading" class="loading" style="display: none;">
+                <div class="spinner"></div>
+                <div id="loadingProgress">
+                    <p id="progressText">Initializing...</p>
+                    <div class="progress-bar">
+                        <div id="progressFill" class="progress-fill"></div>
+                    </div>
+                    <div id="progressSteps" class="progress-steps"></div>
+                </div>
+            </div>
+
+            <!-- Pipeline Summary (Collapsible) -->
+            <section id="summary" class="summary" style="display: none;">
+                <div onclick="window.togglePipelineResults()" style="display: flex; justify-content: space-between; align-items: center; cursor: pointer; padding: 0.5rem 0;">
+                    <h3 style="margin: 0; font-size: 1rem;">Pipeline Results</h3>
+                    <i data-lucide="chevron-down" id="pipelineToggleIcon" style="width:18px;height:18px; transition: transform 0.2s;"></i>
+                </div>
+                <div id="pipelineResultsContent" style="max-height: 0; overflow: hidden; transition: max-height 0.3s ease;">
+                    <div class="stats-grid" style="grid-template-columns: repeat(4, 1fr); gap: 0.75rem; padding: 0.75rem 0;">
+                        <div class="stat-card" style="padding: 0.75rem;">
+                            <i data-lucide="activity" class="stat-icon" style="width:18px;height:18px;"></i>
+                            <div class="stat-value" id="rawEvents" style="font-size: 1.25rem;">-</div>
+                            <div class="stat-label" style="font-size: 0.75rem;">Raw Events</div>
+                        </div>
+                        <div class="stat-card" style="padding: 0.75rem;">
+                            <i data-lucide="sparkles" class="stat-icon" style="width:18px;height:18px;"></i>
+                            <div class="stat-value" id="activityEvents" style="font-size: 1.25rem;">-</div>
+                            <div class="stat-label" style="font-size: 0.75rem;">Normalized</div>
+                        </div>
+                        <div class="stat-card" style="padding: 0.75rem;">
+                            <i data-lucide="clock" class="stat-icon" style="width:18px;height:18px;"></i>
+                            <div class="stat-value" id="workblocks" style="font-size: 1.25rem;">-</div>
+                            <div class="stat-label" style="font-size: 0.75rem;">WorkBlocks</div>
+                        </div>
+                        <div class="stat-card" style="padding: 0.75rem;">
+                            <i data-lucide="users" class="stat-icon" style="width:18px;height:18px;"></i>
+                            <div class="stat-value" id="personas" style="font-size: 1.25rem;">-</div>
+                            <div class="stat-label" style="font-size: 0.75rem;">Personas</div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Navigation Tabs -->
+            <nav id="tabs" class="tabs" style="display: none; margin-top: 0;">
+                <button class="tab active" data-view="executive"><i data-lucide="briefcase"></i> Executive Dashboard</button>
+                <button class="tab" data-view="team"><i data-lucide="layout-dashboard"></i> Team Dashboard</button>
+                <button class="tab" data-view="personas"><i data-lucide="users"></i> Personas</button>
+                <button class="tab" data-view="compare"><i data-lucide="bar-chart-3"></i> Compare</button>
+                <button class="tab" data-view="systems"><i data-lucide="cpu"></i> Systems</button>
+                <button class="tab" data-view="connections"><i data-lucide="plug"></i> Connections</button>
+            </nav>
+
+            <!-- Executive Dashboard View -->
+            <section id="executiveView" class="view active">
+                <h3>Executive Dashboard</h3>
+                
+                <!-- Level Navigation -->
+                <div class="executive-nav" style="margin-bottom: 2rem; padding: 1rem; background: var(--card-bg); border-radius: 8px;">
+                    <button class="exec-nav-btn active" data-level="overview"><i data-lucide="trending-up"></i> C-Suite Overview</button>
+                    <button class="exec-nav-btn" data-level="clients"><i data-lucide="building-2"></i> Clients</button>
+                    <button class="exec-nav-btn" data-level="projects"><i data-lucide="folder"></i> Projects</button>
+                    <button class="exec-nav-btn" data-level="teams"><i data-lucide="users"></i> Teams</button>
+                </div>
+                
+                <!-- Level 0: C-Suite Overview -->
+                <div id="execOverview" class="exec-level active">
+                    <div id="execAlerts" class="alerts-section"></div>
+                    <div class="stats-grid" style="grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));">
+                        <div class="stat-card financial">
+                            <div class="stat-label" title="Estimated (Demo): revenue calculated from demo rate cards + inferred billable time. Not project-system-of-record."><i data-lucide="dollar-sign" style="width:16px;height:16px;color:#2563eb;"></i> Total Revenue</div>
+                            <div class="stat-value" id="execRevenue">-</div>
+                            <div class="stat-sublabel" id="execMargin">-</div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-label" title="Utilization = inferred billable minutes / observed minutes (excludes unobserved gaps). For demo only; production uses explicit economics + policies."><i data-lucide="percent" style="width:16px;height:16px;color:#10b981;"></i> Utilization</div>
+                            <div class="stat-value" id="execUtilization">-</div>
+                            <div class="stat-sublabel">Team capacity used</div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-label" title="Deep Work Ratio = % of workblocks classified as deep work (heuristic). It's a quality signal, not productivity."><i data-lucide="flame" style="width:16px;height:16px;color:#f59e0b;"></i> Deep Work Ratio</div>
+                            <div class="stat-value" id="execDeepWork">-</div>
+                            <div class="stat-sublabel">Focus quality</div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-label" title="Projects at Risk = demo heuristic: project hours consumed beyond 80% of demo budget hours (if present)."><i data-lucide="alert-triangle" style="width:16px;height:16px;color:#ef4444;"></i> Projects at Risk</div>
+                            <div class="stat-value" id="execRisk">-</div>
+                            <div class="stat-sublabel" id="execRiskDetail">-</div>
+                        </div>
+                    </div>
+                    
+                    <div style="margin-top: 2rem;">
+                        <h4>Portfolio Mix</h4>
+                        <div class="stats-grid">
+                            <div class="stat-card">
+                                <div class="stat-label" title="Billable Work = inferred utilization (demo). In production this is governed by engagement economics + approvals.">Billable Work</div>
+                                <div class="stat-value" id="execBillable">-</div>
+                            </div>
+                            <div class="stat-card">
+                                <div class="stat-label" title="Internal Investment = 100% - billable ratio (demo approximation).">Internal Investment</div>
+                                <div class="stat-value" id="execInternal">-</div>
+                            </div>
+                            <div class="stat-card">
+                                <div class="stat-label" title="Rework Waste = % of observed minutes tagged as rework. Useful as a warning signal.">Rework Waste</div>
+                                <div class="stat-value" id="execRework">-</div>
+                            </div>
+                            <div class="stat-card">
+                                <div class="stat-label">Top Client</div>
+                                <div class="stat-value" id="execTopClient">-</div>
+                                <div class="stat-sublabel" id="execTopClientPercent">-</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Additional C-Suite Metrics -->
+                    <div style="margin-top: 2rem;">
+                        <h4>Capacity & Workforce Health</h4>
+                        <div class="stats-grid" style="grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));">
+                            <div class="stat-card">
+                                <div class="stat-label" title="Total observed hours across all team members."><i data-lucide="clock" style="width:16px;height:16px;color:#6366f1;"></i> Total Hours</div>
+                                <div class="stat-value" id="execTotalHours">-</div>
+                                <div class="stat-sublabel">Observed this period</div>
+                            </div>
+                            <div class="stat-card">
+                                <div class="stat-label" title="Average hours per person (observed)."><i data-lucide="user" style="width:16px;height:16px;color:#8b5cf6;"></i> Avg Hours/Person</div>
+                                <div class="stat-value" id="execAvgHours">-</div>
+                                <div class="stat-sublabel">Per team member</div>
+                            </div>
+                            <div class="stat-card">
+                                <div class="stat-label" title="Team members with >60% fragmented blocks."><i data-lucide="zap-off" style="width:16px;height:16px;color:#f59e0b;"></i> High Fragmentation</div>
+                                <div class="stat-value" id="execHighFrag">-</div>
+                                <div class="stat-sublabel">People at risk</div>
+                            </div>
+                            <div class="stat-card">
+                                <div class="stat-label" title="Team members with meeting load >40%."><i data-lucide="calendar-x" style="width:16px;height:16px;color:#ef4444;"></i> Meeting Overload</div>
+                                <div class="stat-value" id="execMeetingOverload">-</div>
+                                <div class="stat-sublabel">People overloaded</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div style="margin-top: 2rem;">
+                        <h4>Trend Indicators</h4>
+                        <div class="stats-grid" style="grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));">
+                            <div class="stat-card">
+                                <div class="stat-label" title="Week-over-week change in utilization (calculated from data)."><i data-lucide="trending-up" style="width:16px;height:16px;color:#10b981;"></i> Utilization Trend</div>
+                                <div class="stat-value" id="execUtilTrend">-</div>
+                                <div class="stat-sublabel">vs last week</div>
+                            </div>
+                            <div class="stat-card">
+                                <div class="stat-label" title="Week-over-week change in deep work ratio (calculated from data)."><i data-lucide="flame" style="width:16px;height:16px;color:#f59e0b;"></i> Deep Work Trend</div>
+                                <div class="stat-value" id="execDeepTrend">-</div>
+                                <div class="stat-sublabel">vs last week</div>
+                            </div>
+                            <div class="stat-card">
+                                <div class="stat-label" title="Week-over-week change in rework (calculated from data)."><i data-lucide="rotate-ccw" style="width:16px;height:16px;color:#ef4444;"></i> Rework Trend</div>
+                                <div class="stat-value" id="execReworkTrend">-</div>
+                                <div class="stat-sublabel">vs last week</div>
+                            </div>
+                            <div class="stat-card">
+                                <div class="stat-label" title="Confidence in inferred data (avg across all blocks)."><i data-lucide="shield-check" style="width:16px;height:16px;color:#6366f1;"></i> Avg Confidence</div>
+                                <div class="stat-value" id="execAvgConfidence">-</div>
+                                <div class="stat-sublabel">Inference quality</div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div id="execRiskProjects" style="margin-top: 2rem;"></div>
+                </div>
+                
+                <!-- Level 1: Clients -->
+                <div id="execClients" class="exec-level" style="display: none;">
+                    <div id="clientCards" class="cards-grid"></div>
+                </div>
+                
+                <!-- Level 2: Projects -->
+                <div id="execProjects" class="exec-level" style="display: none;">
+                    <div id="projectCards" class="cards-grid"></div>
+                </div>
+                
+                <!-- Level 3: Teams -->
+                <div id="execTeams" class="exec-level" style="display: none;">
+                    <div id="teamCards" class="cards-grid"></div>
+                </div>
+            </section>
+
+            <!-- Team Dashboard View -->
+            <section id="teamView" class="view">
+                <h3>Team Dashboard</h3>
+                
+                <!-- Alerts Section -->
+                <div id="teamAlerts" class="alerts-section"></div>
+
+                <div class="team-members-section">
+                    <h4>Review Queue</h4>
+                    <div id="reviewQueue" class="alerts-section"></div>
+                </div>
+                
+                <!-- Team Metrics -->
+                <div class="stats-grid">
+                    <div class="stat-card financial">
+                        <div class="stat-label" title="Estimated (Demo): revenue calculated from demo rate cards + inferred billable time. Not project-system-of-record."><i data-lucide="dollar-sign" style="width:16px;height:16px;color:#2563eb;"></i> Total Revenue</div>
+                        <div class="stat-value" id="teamRevenue">-</div>
+                        <div class="stat-sublabel" id="teamMargin">-</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-label" title="Team Billability = team billable hours / team observed hours (demo heuristic)."><i data-lucide="percent" style="width:16px;height:16px;color:#2563eb;"></i> Team Billability</div>
+                        <div class="stat-value" id="teamBillability">-</div>
+                        <div class="stat-sublabel" id="teamHours">-</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-label"><i data-lucide="users" style="width:16px;height:16px;color:#2563eb;"></i> Team Size</div>
+                        <div class="stat-value" id="teamSize">-</div>
+                        <div class="stat-sublabel">people</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-label" title="Work Quality = deep-work ratio + fragmentation indicators. These are reconstructed from signals, not manual time logs."><i data-lucide="gauge" style="width:16px;height:16px;color:#2563eb;"></i> Work Quality</div>
+                        <div class="stat-value" id="teamQuality">-</div>
+                        <div class="stat-sublabel" id="teamFragmentation">-</div>
+                    </div>
+                </div>
+                
+                <!-- Team Members Summary -->
+                <div class="team-members-section">
+                    <h4>Team Members</h4>
+                    <div id="teamMembers" class="team-members-grid"></div>
+                </div>
+            </section>
+
+            <!-- Personas View -->
+            <section id="personasView" class="view">
+                <h3>Select a Persona</h3>
+                <div id="personasList" class="personas-grid"></div>
+                
+                <!-- Persona Details -->
+                <div id="personaDetails" class="persona-details" style="display: none;">
+                    <div class="details-header">
+                        <button id="backBtn" class="btn btn-secondary">← Back</button>
+                        <div>
+                            <h3 id="personaName">-</h3>
+                            <p id="personaRole" class="text-muted">-</p>
+                        </div>
+                    </div>
+
+                    <!-- Date Filter Controls -->
+                    <div class="date-controls" style="margin: 1.5rem 0; padding: 1rem; background: var(--card-bg); border-radius: 8px; display: flex; align-items: center; gap: 1rem;">
+                        <div style="flex: 1;">
+                            <label for="dateFilter" style="display: block; font-size: 0.875rem; color: var(--text-secondary); margin-bottom: 0.5rem;">
+                                <i data-lucide="calendar" style="width:14px;height:14px;"></i> Select Date
+                            </label>
+                            <input type="date" id="dateFilter" class="date-input" value="2025-01-06" min="2025-01-06" max="2025-01-31" 
+                                   style="padding: 0.5rem; border: 1px solid var(--border); border-radius: 4px; font-size: 0.875rem; width: 100%; max-width: 200px;">
+                        </div>
+                        <div style="display: flex; gap: 0.5rem;">
+                            <button class="view-btn active" data-view="day" style="padding: 0.5rem 1rem; border: 1px solid var(--border); border-radius: 4px; background: var(--primary); color: white; cursor: pointer;">
+                                <i data-lucide="calendar-days" style="width:14px;height:14px;"></i> Day
+                            </button>
+                            <button class="view-btn" data-view="week" style="padding: 0.5rem 1rem; border: 1px solid var(--border); border-radius: 4px; background: var(--card-bg); cursor: pointer;">
+                                <i data-lucide="calendar-range" style="width:14px;height:14px;"></i> Week
+                            </button>
+                            <button class="view-btn" data-view="month" style="padding: 0.5rem 1rem; border: 1px solid var(--border); border-radius: 4px; background: var(--card-bg); cursor: pointer;">
+                                <i data-lucide="calendar" style="width:14px;height:14px;"></i> Month
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Persona Stats -->
+                    <div class="stats-grid">
+                        <div class="stat-card">
+                            <div class="stat-label"><i data-lucide="clock" style="width:16px;height:16px;color:#2563eb;"></i> Total Work Time</div>
+                            <div class="stat-value" id="detailWorkTime">-</div>
+                            <div class="stat-sublabel">Hours worked</div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-label"><i data-lucide="percent" style="width:16px;height:16px;color:#10b981;"></i> 0% Billable</div>
+                            <div class="stat-value" id="detailBillable">-</div>
+                            <div class="stat-sublabel">Billable percentage</div>
+                        </div>
+                        <div class="stat-card financial">
+                            <div class="stat-label" title="Estimated (Demo): revenue from demo rate cards + inferred billable time."><i data-lucide="dollar-sign" style="width:16px;height:16px;color:#2563eb;"></i> Revenue (Estimated)</div>
+                            <div class="stat-value" id="detailRevenue">-</div>
+                            <div class="stat-sublabel">Total revenue</div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-label" title="Deep Work Blocks = count of workblocks meeting heuristic focus criteria (duration + low switching + consistent activity)."><i data-lucide="flame" style="width:16px;height:16px;color:#f59e0b;"></i> Deep Work Blocks</div>
+                            <div class="stat-value" id="detailDeepWork">-</div>
+                            <div class="stat-sublabel">Focus sessions</div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-label" title="Fragmented Blocks = sessions with high context switching / many systems / short bursts. Use as a cognitive load warning."><i data-lucide="alert-triangle" style="width:16px;height:16px;color:#ef4444;"></i> Fragmented Blocks</div>
+                            <div class="stat-value" id="detailFragmented">-</div>
+                            <div class="stat-sublabel">Disrupted work</div>
+                        </div>
+                    </div>
+
+                    <!-- Recommendations -->
+                    <div id="recommendations" class="recommendations-section"></div>
+
+                    <!-- Meeting Load -->
+                    <div id="meetingLoad" class="meeting-load"></div>
+
+                    <!-- Visual Charts -->
+                    <div class="charts-section">
+                        <h4>Visual Analytics</h4>
+                        <div class="charts-grid">
+                            <div class="chart-container">
+                                <canvas id="billabilityChart"></canvas>
+                            </div>
+                            <div class="chart-container">
+                                <canvas id="systemsChart"></canvas>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Interactive Timeline Visualization -->
+                    <div id="timelineVisualization"></div>
+
+                    <!-- Original Timeline (Collapsible List) -->
+                    <div class="timeline-section">
+                        <h4>WorkDay Timeline (Detailed List)</h4>
+                        <div id="timeline" class="timeline"></div>
+                    </div>
+
+                    <!-- Project Breakdown -->
+                    <div class="project-section">
+                        <h4>Project Allocation</h4>
+                        <div id="projectBreakdown" class="project-breakdown"></div>
+                    </div>
+
+                    <!-- System Usage Analysis -->
+                    <div class="insights-section">
+                        <h4>System Usage Analysis</h4>
+                        <div id="systemUsage" class="insights-grid"></div>
+                    </div>
+
+                    <!-- Activity Breakdown -->
+                    <div class="insights-section">
+                        <h4>Activity Type Distribution</h4>
+                        <div id="activityDistribution" class="insights-grid"></div>
+                    </div>
+
+                    <!-- Full Analysis Details -->
+                    <div class="insights-section">
+                        <h4>Complete EI Analysis</h4>
+                        <div id="fullAnalysis" class="analysis-details"></div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Compare View -->
+            <section id="compareView" class="view" style="display: none;">
+                <h3>Persona Comparison</h3>
+                <div id="comparisonTable" class="comparison-table"></div>
+            </section>
+
+            <!-- Systems View -->
+            <section id="systemsView" class="view" style="display: none;">
+                <div id="systemsContent"></div>
+            </section>
+
+            <!-- Connections View -->
+            <section id="connectionsView" class="view" style="display: none;">
+                <h3><i data-lucide="plug" style="width:24px;height:24px;color:#2563eb;"></i> System Connections</h3>
+                <p class="text-muted">Connect your work systems to enable Effort Intelligence analytics</p>
+                
+                <div class="connections-grid">
+                    <!-- Communication Systems -->
+                    <div class="connection-category">
+                        <h4><i data-lucide="message-circle" style="width:18px;height:18px;"></i> Communication</h4>
+                        
+                        <div class="connection-card">
+                            <div class="connection-header">
+                                <div class="connection-info">
+                                    <i data-lucide="mail" style="width:20px;height:20px;color:#2563eb;"></i>
+                                    <span class="connection-name">Microsoft Outlook</span>
+                                </div>
+                                <span class="connection-status connected" title="Simulated demo connection (no live API ingestion)"><i data-lucide="beaker" style="width:16px;height:16px;"></i> Simulated</span>
+                            </div>
+                            <div class="connection-details">
+                                <input type="text" class="form-control" placeholder="API Key" value="••••••••••••••••" disabled>
+                                <button class="btn btn-secondary btn-sm">Disconnect</button>
+                            </div>
+                        </div>
+
+                        <div class="connection-card">
+                            <div class="connection-header">
+                                <div class="connection-info">
+                                    <i data-lucide="message-square" style="width:20px;height:20px;color:#2563eb;"></i>
+                                    <span class="connection-name">Slack</span>
+                                </div>
+                                <span class="connection-status disconnected"><i data-lucide="circle" style="width:16px;height:16px;"></i> Not Connected</span>
+                            </div>
+                            <div class="connection-details">
+                                <input type="text" class="form-control" placeholder="Enter Slack API Token" id="slackToken">
+                                <button class="btn btn-primary btn-sm" onclick="connectSystem('slack')">Connect</button>
+                            </div>
+                            <p class="connection-help"><i data-lucide="info" style="width:14px;height:14px;"></i> Get your token from Slack App Settings → OAuth & Permissions</p>
+                        </div>
+
+                        <div class="connection-card">
+                            <div class="connection-header">
+                                <div class="connection-info">
+                                    <i data-lucide="video" style="width:20px;height:20px;color:#2563eb;"></i>
+                                    <span class="connection-name">Microsoft Teams</span>
+                                </div>
+                                <span class="connection-status disconnected"><i data-lucide="circle" style="width:16px;height:16px;"></i> Not Connected</span>
+                            </div>
+                            <div class="connection-details">
+                                <input type="text" class="form-control" placeholder="Enter Teams API Key" id="teamsToken">
+                                <button class="btn btn-primary btn-sm" onclick="connectSystem('teams')">Connect</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Project Management -->
+                    <div class="connection-category">
+                        <h4><i data-lucide="trello" style="width:18px;height:18px;"></i> Project Management</h4>
+                        
+                        <div class="connection-card">
+                            <div class="connection-header">
+                                <div class="connection-info">
+                                    <i data-lucide="layout-dashboard" style="width:20px;height:20px;color:#2563eb;"></i>
+                                    <span class="connection-name">Jira</span>
+                                </div>
+                                <span class="connection-status connected" title="Simulated demo connection (no live API ingestion)"><i data-lucide="beaker" style="width:16px;height:16px;"></i> Simulated</span>
+                            </div>
+                            <div class="connection-details">
+                                <input type="text" class="form-control" placeholder="API Key" value="••••••••••••••••" disabled>
+                                <button class="btn btn-secondary btn-sm">Disconnect</button>
+                            </div>
+                        </div>
+
+                        <div class="connection-card">
+                            <div class="connection-header">
+                                <div class="connection-info">
+                                    <i data-lucide="trello" style="width:20px;height:20px;color:#2563eb;"></i>
+                                    <span class="connection-name">Trello</span>
+                                </div>
+                                <span class="connection-status disconnected"><i data-lucide="circle" style="width:16px;height:16px;"></i> Not Connected</span>
+                            </div>
+                            <div class="connection-details">
+                                <input type="text" class="form-control" placeholder="Enter Trello API Key" id="trelloToken">
+                                <button class="btn btn-primary btn-sm" onclick="connectSystem('trello')">Connect</button>
+                            </div>
+                        </div>
+
+                        <div class="connection-card">
+                            <div class="connection-header">
+                                <div class="connection-info">
+                                    <i data-lucide="list-checks" style="width:20px;height:20px;color:#2563eb;"></i>
+                                    <span class="connection-name">Asana</span>
+                                </div>
+                                <span class="connection-status disconnected"><i data-lucide="circle" style="width:16px;height:16px;"></i> Not Connected</span>
+                            </div>
+                            <div class="connection-details">
+                                <input type="text" class="form-control" placeholder="Enter Asana Personal Access Token" id="asanaToken">
+                                <button class="btn btn-primary btn-sm" onclick="connectSystem('asana')">Connect</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Development Tools -->
+                    <div class="connection-category">
+                        <h4><i data-lucide="code" style="width:18px;height:18px;"></i> Development</h4>
+                        
+                        <div class="connection-card">
+                            <div class="connection-header">
+                                <div class="connection-info">
+                                    <i data-lucide="github" style="width:20px;height:20px;color:#2563eb;"></i>
+                                    <span class="connection-name">GitHub</span>
+                                </div>
+                                <span class="connection-status connected" title="Simulated demo connection (no live API ingestion)"><i data-lucide="beaker" style="width:16px;height:16px;"></i> Simulated</span>
+                            </div>
+                            <div class="connection-details">
+                                <input type="text" class="form-control" placeholder="API Key" value="••••••••••••••••" disabled>
+                                <button class="btn btn-secondary btn-sm">Disconnect</button>
+                            </div>
+                        </div>
+
+                        <div class="connection-card">
+                            <div class="connection-header">
+                                <div class="connection-info">
+                                    <i data-lucide="gitlab" style="width:20px;height:20px;color:#2563eb;"></i>
+                                    <span class="connection-name">GitLab</span>
+                                </div>
+                                <span class="connection-status disconnected"><i data-lucide="circle" style="width:16px;height:16px;"></i> Not Connected</span>
+                            </div>
+                            <div class="connection-details">
+                                <input type="text" class="form-control" placeholder="Enter GitLab Personal Access Token" id="gitlabToken">
+                                <button class="btn btn-primary btn-sm" onclick="connectSystem('gitlab')">Connect</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Productivity & Documents -->
+                    <div class="connection-category">
+                        <h4><i data-lucide="file-text" style="width:18px;height:18px;"></i> Documents & Productivity</h4>
+                        
+                        <div class="connection-card">
+                            <div class="connection-header">
+                                <div class="connection-info">
+                                    <i data-lucide="file-text" style="width:20px;height:20px;color:#2563eb;"></i>
+                                    <span class="connection-name">Google Drive</span>
+                                </div>
+                                <span class="connection-status connected" title="Simulated demo connection (no live API ingestion)"><i data-lucide="beaker" style="width:16px;height:16px;"></i> Simulated</span>
+                            </div>
+                            <div class="connection-details">
+                                <input type="text" class="form-control" placeholder="API Key" value="••••••••••••••••" disabled>
+                                <button class="btn btn-secondary btn-sm">Disconnect</button>
+                            </div>
+                        </div>
+
+                        <div class="connection-card">
+                            <div class="connection-header">
+                                <div class="connection-info">
+                                    <i data-lucide="file" style="width:20px;height:20px;color:#2563eb;"></i>
+                                    <span class="connection-name">Notion</span>
+                                </div>
+                                <span class="connection-status disconnected"><i data-lucide="circle" style="width:16px;height:16px;"></i> Not Connected</span>
+                            </div>
+                            <div class="connection-details">
+                                <input type="text" class="form-control" placeholder="Enter Notion Integration Token" id="notionToken">
+                                <button class="btn btn-primary btn-sm" onclick="connectSystem('notion')">Connect</button>
+                            </div>
+                        </div>
+
+                        <div class="connection-card">
+                            <div class="connection-header">
+                                <div class="connection-info">
+                                    <i data-lucide="calendar" style="width:20px;height:20px;color:#2563eb;"></i>
+                                    <span class="connection-name">Google Calendar</span>
+                                </div>
+                                <span class="connection-status connected" title="Simulated demo connection (no live API ingestion)"><i data-lucide="beaker" style="width:16px;height:16px;"></i> Simulated</span>
+                            </div>
+                            <div class="connection-details">
+                                <input type="text" class="form-control" placeholder="API Key" value="••••••••••••••••" disabled>
+                                <button class="btn btn-secondary btn-sm">Disconnect</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="connection-summary">
+                    <h4><i data-lucide="activity" style="width:18px;height:18px;"></i> Connection Summary</h4>
+                    <div class="stats-grid">
+                        <div class="stat-card">
+                            <div class="stat-label" title="Simulated integrations shown for demo UI only; no live API ingestion."><i data-lucide="beaker" style="width:16px;height:16px;color:#10b981;"></i> Simulated</div>
+                            <div class="stat-value" style="color:#10b981;">5</div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-label"><i data-lucide="circle" style="width:16px;height:16px;color:#6b7280;"></i> Available (Demo)</div>
+                            <div class="stat-value">6</div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-label" title="Coverage shown here is a demo placeholder; authoritative coverage is shown per-person in timelines (Observed vs Unobserved)."><i data-lucide="zap" style="width:16px;height:16px;color:#2563eb;"></i> Coverage (Demo)</div>
+                            <div class="stat-value">83%</div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <p>Effort Intelligence Sandbox MVP • Built with Python + Flask</p>
+            <p class="text-muted">Metadata only - No content surveillance</p>
+        </div>
+    </footer>
+
+    <!-- Edit WorkBlock Modal -->
+    <div id="editModal" class="modal" style="display: none;">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Edit WorkBlock</h3>
+                <span class="modal-close" onclick="closeEditModal()">&times;</span>
+            </div>
+            <div class="modal-body">
+                <div id="editBlockInfo" class="edit-block-info"></div>
+                
+                <div class="form-group">
+                    <label>Project</label>
+                    <select id="editProject" class="form-control">
+                        <option value="">Select project...</option>
+                    </select>
+                </div>
+                
+                <div class="form-group">
+                    <label>Client</label>
+                    <select id="editClient" class="form-control">
+                        <option value="">Select client...</option>
+                    </select>
+                </div>
+                
+                <div class="form-group">
+                    <label>Work Type</label>
+                    <select id="editWorkType" class="form-control">
+                        <option value="billable_client">Billable Client Work</option>
+                        <option value="billable_internal">Billable Internal Project</option>
+                        <option value="internal_operations">Internal Operations</option>
+                        <option value="coordination_overhead">Coordination Overhead</option>
+                        <option value="professional_development">Professional Development</option>
+                        <option value="rework">Rework</option>
+                        <option value="non_work">Non-Work</option>
+                    </select>
+                </div>
+                
+                <div class="form-group">
+                    <label>Billable Percentage</label>
+                    <div class="billable-input-group">
+                        <div class="billable-buttons">
+                            <button type="button" class="billable-btn" data-value="0">0%</button>
+                            <button type="button" class="billable-btn" data-value="25">25%</button>
+                            <button type="button" class="billable-btn" data-value="50">50%</button>
+                            <button type="button" class="billable-btn" data-value="75">75%</button>
+                            <button type="button" class="billable-btn active" data-value="100">100%</button>
+                        </div>
+                        <div class="custom-percentage-input">
+                            <label style="font-size: 0.85rem; color: #6b7280; margin-bottom: 0.25rem;">Custom %:</label>
+                            <input type="number" id="editBillable" class="form-control" min="0" max="100" step="1" value="100" 
+                                   placeholder="0-100" style="width: 120px; font-size: 1rem;">
+                        </div>
+                        <div class="billable-shortcuts">
+                            <label style="font-size: 0.85rem; color: #6b7280; margin-bottom: 0.25rem;">Quick Hours:</label>
+                            <div style="display: flex; gap: 0.5rem;">
+                                <button type="button" class="shortcut-btn" data-hours="2">2h</button>
+                                <button type="button" class="shortcut-btn" data-hours="4">4h</button>
+                                <button type="button" class="shortcut-btn" data-hours="6">6h</button>
+                                <button type="button" class="shortcut-btn" data-hours="8">8h</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="form-group">
+                    <label>Notes</label>
+                    <textarea id="editNotes" class="form-control" rows="3" placeholder="Add context, explain unusual patterns, document decisions..."></textarea>
+                </div>
+                
+                <div class="form-group">
+                    <label>Comments</label>
+                    <div id="editComments" class="comments-list"></div>
+                    <div class="comment-input">
+                        <textarea id="newComment" class="form-control" rows="2" placeholder="Add a comment..."></textarea>
+                        <button type="button" onclick="addComment()" class="btn btn-secondary btn-sm">Add Comment</button>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" onclick="saveEdit()" class="btn btn-primary"><i data-lucide="check" style="width:16px;height:16px;"></i> Save & Submit for Review</button>
+                <button type="button" onclick="closeEditModal()" class="btn btn-secondary">Cancel</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="{{ url_for('static', filename='app_helpers.js') }}"></script>
+    <script src="{{ url_for('static', filename='app_edit.js') }}"></script>
+    <script src="{{ url_for('static', filename='timeline.js') }}"></script>
+    <script src="{{ url_for('static', filename='timeline-enhanced.js') }}"></script>
+    <script src="{{ url_for('static', filename='executive.js') }}"></script>
+    <script src="{{ url_for('static', filename='app.js') }}"></script>
+    <script>
+        // Initialize Lucide icons
+        document.addEventListener('DOMContentLoaded', () => {
+            if (typeof lucide !== 'undefined') {
+                lucide.createIcons();
+            }
+        });
+        
+        // Re-initialize icons after dynamic content updates
+        function refreshIcons() {
+            if (typeof lucide !== 'undefined') {
+                setTimeout(() => {
+                    lucide.createIcons();
+                }, 10);
+            }
+        }
+    </script>
+</body>
+</html>

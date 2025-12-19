@@ -1,0 +1,261 @@
+/* Billable Type Color Scheme */
+
+/* Color Variables */
+:root {
+    /* Main Billable Categories */
+    --color-client-work: #10B981;      /* Green - $ Client Work */
+    --color-project-work: #3B82F6;     /* Blue - 🗂️ Project Work */
+    --color-strategic: #8B5CF6;        /* Purple - 📈 Strategic */
+    --color-rework: #EF4444;           /* Red - ⏱️ Rework */
+    --color-learning: #EC4899;         /* Pink - 📚 Learning */
+    
+    /* Detailed Work Types */
+    --color-billable-client: #10B981;        /* Green - Revenue */
+    --color-non-billable-client: #3B82F6;    /* Blue - Client (non-revenue) */
+    --color-business-dev: #8B5CF6;           /* Purple - Strategic/Growth */
+    --color-rework-type: #EF4444;            /* Red - Problems */
+    --color-internal-ops: #F59E0B;           /* Amber - Operations */
+    --color-collaboration: #06B6D4;          /* Cyan - Teamwork */
+    --color-internal-dev: #6366F1;           /* Indigo - Building */
+    --color-learning-type: #EC4899;          /* Pink - Education */
+    --color-coordination: #94A3B8;           /* Slate - Admin */
+    --color-unknown: #9CA3AF;                /* Gray - Uncertain */
+}
+
+/* Billable Type Legend Styles */
+.billable-legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem;
+    padding: 1rem;
+    background: #f9fafb;
+    border-radius: 8px;
+    margin-bottom: 1.5rem;
+}
+
+.billable-legend-item {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.5rem 0.75rem;
+    background: white;
+    border-radius: 6px;
+    border: 1px solid #e5e7eb;
+    transition: all 0.2s;
+}
+
+.billable-legend-item:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+}
+
+.billable-legend-color {
+    width: 16px;
+    height: 16px;
+    border-radius: 4px;
+    flex-shrink: 0;
+}
+
+.billable-legend-label {
+    font-size: 0.875rem;
+    font-weight: 500;
+    color: #374151;
+    white-space: nowrap;
+}
+
+/* Client Work - Green */
+.billable-legend-item.client-work .billable-legend-color {
+    background: var(--color-client-work);
+}
+
+.work-type-badge.client-work {
+    background: var(--color-client-work);
+    color: white;
+}
+
+.timeline-band.client-work,
+.timeline-band.billable_client {
+    background: linear-gradient(135deg, var(--color-client-work) 0%, #059669 100%);
+    border: 2px solid #047857;
+}
+
+/* Project Work - Blue */
+.billable-legend-item.project-work .billable-legend-color {
+    background: var(--color-project-work);
+}
+
+.work-type-badge.project-work {
+    background: var(--color-project-work);
+    color: white;
+}
+
+.timeline-band.project-work,
+.timeline-band.non_billable_client,
+.timeline-band.internal_development,
+.timeline-band.internal_operations {
+    background: linear-gradient(135deg, var(--color-project-work) 0%, #2563eb 100%);
+    border: 2px solid #1d4ed8;
+}
+
+/* Strategic - Purple */
+.billable-legend-item.strategic .billable-legend-color {
+    background: var(--color-strategic);
+}
+
+.work-type-badge.strategic {
+    background: var(--color-strategic);
+    color: white;
+}
+
+.timeline-band.strategic,
+.timeline-band.business_development {
+    background: linear-gradient(135deg, var(--color-strategic) 0%, #7c3aed 100%);
+    border: 2px solid #6d28d9;
+}
+
+/* Rework - Red */
+.billable-legend-item.rework .billable-legend-color {
+    background: var(--color-rework);
+}
+
+.work-type-badge.rework {
+    background: var(--color-rework);
+    color: white;
+}
+
+.timeline-band.rework {
+    background: linear-gradient(135deg, var(--color-rework) 0%, #dc2626 100%);
+    border: 2px solid #b91c1c;
+}
+
+/* Learning - Pink */
+.billable-legend-item.learning .billable-legend-color {
+    background: var(--color-learning);
+}
+
+.work-type-badge.learning {
+    background: var(--color-learning);
+    color: white;
+}
+
+.timeline-band.learning {
+    background: linear-gradient(135deg, var(--color-learning) 0%, #db2777 100%);
+    border: 2px solid #be185d;
+}
+
+/* Work Type Badges */
+.work-type-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.25rem;
+    padding: 0.25rem 0.75rem;
+    border-radius: 9999px;
+    font-size: 0.75rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.025em;
+}
+
+/* Chart Colors (for Chart.js) */
+.chart-color-client-work {
+    background-color: var(--color-client-work);
+}
+
+.chart-color-project-work {
+    background-color: var(--color-project-work);
+}
+
+.chart-color-strategic {
+    background-color: var(--color-strategic);
+}
+
+.chart-color-rework {
+    background-color: var(--color-rework);
+}
+
+.chart-color-learning {
+    background-color: var(--color-learning);
+}
+
+/* Stat Card Accents */
+.stat-card.client-work {
+    border-left: 4px solid var(--color-client-work);
+}
+
+.stat-card.project-work {
+    border-left: 4px solid var(--color-project-work);
+}
+
+.stat-card.strategic {
+    border-left: 4px solid var(--color-strategic);
+}
+
+.stat-card.rework {
+    border-left: 4px solid var(--color-rework);
+}
+
+.stat-card.learning {
+    border-left: 4px solid var(--color-learning);
+}
+
+/* Progress Bars */
+.progress-bar-client-work {
+    background: linear-gradient(90deg, var(--color-client-work) 0%, #059669 100%);
+}
+
+.progress-bar-project-work {
+    background: linear-gradient(90deg, var(--color-project-work) 0%, #2563eb 100%);
+}
+
+.progress-bar-strategic {
+    background: linear-gradient(90deg, var(--color-strategic) 0%, #7c3aed 100%);
+}
+
+.progress-bar-rework {
+    background: linear-gradient(90deg, var(--color-rework) 0%, #dc2626 100%);
+}
+
+.progress-bar-learning {
+    background: linear-gradient(90deg, var(--color-learning) 0%, #db2777 100%);
+}
+
+/* Utility Classes */
+.text-client-work {
+    color: var(--color-client-work);
+}
+
+.text-project-work {
+    color: var(--color-project-work);
+}
+
+.text-strategic {
+    color: var(--color-strategic);
+}
+
+.text-rework {
+    color: var(--color-rework);
+}
+
+.text-learning {
+    color: var(--color-learning);
+}
+
+.bg-client-work {
+    background-color: var(--color-client-work);
+}
+
+.bg-project-work {
+    background-color: var(--color-project-work);
+}
+
+.bg-strategic {
+    background-color: var(--color-strategic);
+}
+
+.bg-rework {
+    background-color: var(--color-rework);
+}
+
+.bg-learning {
+    background-color: var(--color-learning);
+}

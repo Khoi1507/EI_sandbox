@@ -1,0 +1,50 @@
+{
+  "client_a": {
+    "name": "RetailCo",
+    "domain": "E-commerce",
+    "status": "active",
+    "bill_rate": 175
+  },
+  "client_b": {
+    "name": "SalesPro Inc",
+    "domain": "SaaS/CRM",
+    "status": "active",
+    "bill_rate": 200
+  },
+  "client_c": {
+    "name": "HealthTech Solutions",
+    "domain": "Healthcare",
+    "status": "active",
+    "bill_rate": 225
+  },
+  "client_d": {
+    "name": "DataViz Corp",
+    "domain": "Analytics",
+    "status": "active",
+    "bill_rate": 190
+  },
+  "client_e": {
+    "name": "FinServe Group",
+    "domain": "FinTech",
+    "status": "active",
+    "bill_rate": 210
+  },
+  "client_f": {
+    "name": "LogiTech Systems",
+    "domain": "Logistics",
+    "status": "active",
+    "bill_rate": 180
+  },
+  "client_g": {
+    "name": "MediaStream",
+    "domain": "Media/Entertainment",
+    "status": "active",
+    "bill_rate": 165
+  },
+  "internal": {
+    "name": "Internal",
+    "domain": "N/A",
+    "status": "always",
+    "bill_rate": 0
+  }
+}

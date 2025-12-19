@@ -1,0 +1,24 @@
+# Effort Intelligence Sandbox - Production Requirements
+# Version: 2.0 (2025 API Compliant)
+
+# Core Web Framework
+Flask==3.0.3
+Werkzeug==3.0.1
+
+# Core Data Processing
+numpy>=1.26.0
+PyYAML>=6.0.1
+fuzzywuzzy>=0.18.0
+python-Levenshtein>=0.25.1
+jsonschema>=4.22.0
+
+# Production Server (for deployment)
+gunicorn==21.2.0
+waitress==2.1.2
+
+# Optional ML/AI dependencies (uncomment for full ML functionality)
+# scikit-learn>=1.5.0
+# tensorflow>=2.15.0
+# sentence-transformers>=2.2.0
+# joblib>=1.3.0
+

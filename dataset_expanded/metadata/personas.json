@@ -1,0 +1,439 @@
+{
+  "marcus_dev_001": {
+    "name": "Marcus Rodriguez",
+    "email": "marcus@alethi.io",
+    "role": "Senior Full-Stack Developer",
+    "team": "Engineering",
+    "tier": 1,
+    "events_per_day": [
+      80,
+      120
+    ],
+    "working_hours": [
+      9,
+      18
+    ],
+    "systems": {
+      "github": 0.4,
+      "slack": 0.3,
+      "clickup": 0.15,
+      "google_docs": 0.1,
+      "gitlab": 0.05
+    },
+    "projects": {
+      "client_a_ecommerce": 0.35,
+      "client_b_crm": 0.3,
+      "client_c_mobile": 0.25,
+      "internal_tools": 0.1
+    },
+    "deep_work_prone": true,
+    "meeting_load": "low"
+  },
+  "alex_dev_002": {
+    "name": "Alex Kim",
+    "email": "alex@alethi.io",
+    "role": "Full-Stack Developer",
+    "team": "Engineering",
+    "tier": 1,
+    "events_per_day": [
+      70,
+      100
+    ],
+    "working_hours": [
+      9,
+      18
+    ],
+    "systems": {
+      "github": 0.45,
+      "slack": 0.3,
+      "clickup": 0.2,
+      "google_docs": 0.05
+    },
+    "projects": {
+      "client_d_analytics": 0.4,
+      "client_e_portal": 0.35,
+      "client_a_ecommerce": 0.15,
+      "learning": 0.1
+    },
+    "deep_work_prone": true,
+    "meeting_load": "low"
+  },
+  "sarah_dev_003": {
+    "name": "Sarah Chen",
+    "email": "sarah@alethi.io",
+    "role": "Backend Developer",
+    "team": "Engineering",
+    "tier": 1,
+    "events_per_day": [
+      75,
+      110
+    ],
+    "working_hours": [
+      8,
+      17
+    ],
+    "systems": {
+      "github": 0.5,
+      "slack": 0.25,
+      "clickup": 0.15,
+      "google_docs": 0.1
+    },
+    "projects": {
+      "client_b_crm": 0.45,
+      "client_f_api": 0.35,
+      "infrastructure": 0.2
+    },
+    "deep_work_prone": true,
+    "meeting_load": "low"
+  },
+  "david_dev_004": {
+    "name": "David Chen",
+    "email": "david@alethi.io",
+    "role": "Frontend Developer",
+    "team": "Engineering",
+    "tier": 1,
+    "events_per_day": [
+      70,
+      95
+    ],
+    "working_hours": [
+      9,
+      18
+    ],
+    "systems": {
+      "github": 0.4,
+      "figma": 0.2,
+      "slack": 0.25,
+      "clickup": 0.1,
+      "notion": 0.05
+    },
+    "projects": {
+      "client_c_mobile": 0.4,
+      "client_d_analytics": 0.35,
+      "client_g_dashboard": 0.25
+    },
+    "deep_work_prone": true,
+    "meeting_load": "low"
+  },
+  "emma_ux_005": {
+    "name": "Emma Thompson",
+    "email": "emma@alethi.io",
+    "role": "UX/UI Designer",
+    "team": "Design",
+    "tier": 1,
+    "events_per_day": [
+      60,
+      90
+    ],
+    "working_hours": [
+      9,
+      17
+    ],
+    "systems": {
+      "figma": 0.5,
+      "slack": 0.25,
+      "clickup": 0.15,
+      "notion": 0.1
+    },
+    "projects": {
+      "client_a_ecommerce": 0.3,
+      "client_e_portal": 0.3,
+      "client_g_dashboard": 0.25,
+      "client_c_mobile": 0.15
+    },
+    "deep_work_prone": true,
+    "meeting_load": "medium"
+  },
+  "lisa_designer_006": {
+    "name": "Lisa Park",
+    "email": "lisa@alethi.io",
+    "role": "Product Designer",
+    "team": "Design",
+    "tier": 1,
+    "events_per_day": [
+      55,
+      85
+    ],
+    "working_hours": [
+      9,
+      17
+    ],
+    "systems": {
+      "figma": 0.45,
+      "slack": 0.25,
+      "clickup": 0.15,
+      "google_docs": 0.1,
+      "notion": 0.05
+    },
+    "projects": {
+      "client_b_crm": 0.35,
+      "client_d_analytics": 0.3,
+      "client_f_api": 0.25,
+      "internal_tools": 0.1
+    },
+    "deep_work_prone": true,
+    "meeting_load": "low"
+  },
+  "tom_dev_007": {
+    "name": "Tom Baker",
+    "email": "tom@alethi.io",
+    "role": "Full-Stack Developer",
+    "team": "Engineering",
+    "tier": 1,
+    "events_per_day": [
+      65,
+      95
+    ],
+    "working_hours": [
+      9,
+      18
+    ],
+    "systems": {
+      "github": 0.4,
+      "slack": 0.3,
+      "clickup": 0.2,
+      "google_docs": 0.1
+    },
+    "projects": {
+      "client_e_portal": 0.4,
+      "client_g_dashboard": 0.35,
+      "client_a_ecommerce": 0.25
+    },
+    "deep_work_prone": true,
+    "meeting_load": "low"
+  },
+  "jennifer_consultant_008": {
+    "name": "Jennifer Wu",
+    "email": "jennifer@alethi.io",
+    "role": "Technical Consultant",
+    "team": "Consulting",
+    "tier": 1,
+    "events_per_day": [
+      50,
+      75
+    ],
+    "working_hours": [
+      9,
+      17
+    ],
+    "systems": {
+      "slack": 0.35,
+      "google_docs": 0.3,
+      "clickup": 0.2,
+      "notion": 0.15
+    },
+    "projects": {
+      "client_f_api": 0.45,
+      "client_b_crm": 0.3,
+      "consulting": 0.25
+    },
+    "deep_work_prone": true,
+    "meeting_load": "medium"
+  },
+  "michael_consultant_009": {
+    "name": "Michael Brown",
+    "email": "michael@alethi.io",
+    "role": "Business Analyst",
+    "team": "Consulting",
+    "tier": 1,
+    "events_per_day": [
+      55,
+      80
+    ],
+    "working_hours": [
+      9,
+      18
+    ],
+    "systems": {
+      "clickup": 0.3,
+      "google_docs": 0.3,
+      "slack": 0.25,
+      "excel": 0.15
+    },
+    "projects": {
+      "client_d_analytics": 0.4,
+      "client_e_portal": 0.35,
+      "client_g_dashboard": 0.25
+    },
+    "deep_work_prone": false,
+    "meeting_load": "medium"
+  },
+  "rachel_dev_010": {
+    "name": "Rachel Green",
+    "email": "rachel@alethi.io",
+    "role": "DevOps Engineer",
+    "team": "Engineering",
+    "tier": 1,
+    "events_per_day": [
+      60,
+      85
+    ],
+    "working_hours": [
+      8,
+      17
+    ],
+    "systems": {
+      "github": 0.35,
+      "gitlab": 0.25,
+      "slack": 0.25,
+      "clickup": 0.1,
+      "notion": 0.05
+    },
+    "projects": {
+      "infrastructure": 0.6,
+      "client_a_ecommerce": 0.15,
+      "client_b_crm": 0.15,
+      "client_f_api": 0.1
+    },
+    "deep_work_prone": true,
+    "meeting_load": "low",
+    "after_hours_prone": true
+  },
+  "chris_dev_011": {
+    "name": "Chris Martinez",
+    "email": "chris@alethi.io",
+    "role": "Junior Developer",
+    "team": "Engineering",
+    "tier": 1,
+    "events_per_day": [
+      60,
+      85
+    ],
+    "working_hours": [
+      9,
+      17
+    ],
+    "systems": {
+      "github": 0.4,
+      "slack": 0.3,
+      "clickup": 0.2,
+      "google_docs": 0.1
+    },
+    "projects": {
+      "client_c_mobile": 0.35,
+      "client_g_dashboard": 0.3,
+      "internal_tools": 0.2,
+      "learning": 0.15
+    },
+    "deep_work_prone": false,
+    "meeting_load": "low"
+  },
+  "michelle_qa_012": {
+    "name": "Michelle Lee",
+    "email": "michelle@alethi.io",
+    "role": "QA Engineer",
+    "team": "Engineering",
+    "tier": 1,
+    "events_per_day": [
+      55,
+      75
+    ],
+    "working_hours": [
+      9,
+      18
+    ],
+    "systems": {
+      "clickup": 0.35,
+      "github": 0.25,
+      "slack": 0.25,
+      "google_docs": 0.1,
+      "notion": 0.05
+    },
+    "projects": {
+      "client_a_ecommerce": 0.3,
+      "client_d_analytics": 0.3,
+      "client_e_portal": 0.25,
+      "client_c_mobile": 0.15
+    },
+    "deep_work_prone": false,
+    "meeting_load": "medium"
+  },
+  "kevin_consultant_013": {
+    "name": "Kevin Zhang",
+    "email": "kevin@alethi.io",
+    "role": "Data Consultant",
+    "team": "Consulting",
+    "tier": 1,
+    "events_per_day": [
+      50,
+      70
+    ],
+    "working_hours": [
+      9,
+      17
+    ],
+    "systems": {
+      "google_docs": 0.35,
+      "excel": 0.25,
+      "slack": 0.2,
+      "clickup": 0.15,
+      "notion": 0.05
+    },
+    "projects": {
+      "client_d_analytics": 0.5,
+      "client_f_api": 0.3,
+      "client_b_crm": 0.2
+    },
+    "deep_work_prone": true,
+    "meeting_load": "low"
+  },
+  "james_pm_014": {
+    "name": "James Wilson",
+    "email": "james@alethi.io",
+    "role": "Project Manager",
+    "team": "Delivery",
+    "tier": 2,
+    "events_per_day": [
+      90,
+      130
+    ],
+    "working_hours": [
+      8,
+      18
+    ],
+    "systems": {
+      "slack": 0.35,
+      "clickup": 0.3,
+      "google_calendar": 0.2,
+      "google_docs": 0.15
+    },
+    "projects": {
+      "client_a_ecommerce": 0.2,
+      "client_b_crm": 0.2,
+      "client_c_mobile": 0.2,
+      "client_d_analytics": 0.2,
+      "internal_ops": 0.2
+    },
+    "deep_work_prone": false,
+    "meeting_load": "high"
+  },
+  "amy_ops_015": {
+    "name": "Amy Johnson",
+    "email": "amy@alethi.io",
+    "role": "Operations Manager",
+    "team": "Operations",
+    "tier": 2,
+    "events_per_day": [
+      50,
+      75
+    ],
+    "working_hours": [
+      9,
+      17
+    ],
+    "systems": {
+      "slack": 0.3,
+      "clickup": 0.25,
+      "google_calendar": 0.2,
+      "excel": 0.15,
+      "xero": 0.1
+    },
+    "projects": {
+      "internal_ops": 0.6,
+      "all_clients_billing": 0.3,
+      "infrastructure": 0.1
+    },
+    "deep_work_prone": false,
+    "meeting_load": "medium"
+  }
+}
